@@ -17,6 +17,8 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 
+const SEND_EMAILS = false;
+
 const HERO_IMAGE = '/hero-roastery.jpg';
 
 const NAV_LINKS = [
@@ -231,6 +233,12 @@ export default function AuraLandingPage() {
   const handleFormSubmit = async (e) => {
     e.preventDefault();
 
+    if (!SEND_EMAILS) {
+      setSubmitted(true);
+      setForm({ name: '', email: '', date: '', message: '' });
+      return;
+    }
+
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -261,6 +269,12 @@ export default function AuraLandingPage() {
 
   const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
+
+    if (!SEND_EMAILS) {
+      setNewsletterSubmitted(true);
+      setNewsletterEmail('');
+      return;
+    }
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
